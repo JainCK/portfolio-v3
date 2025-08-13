@@ -26,7 +26,11 @@ export default async function Home() {
         <TestimonialSection />
       </div>
       <Contact contactInfo={contactInfo} companyInfo={companyInfo} />
-      <Footer />
+      <Footer
+        socialLinks={socialLinks}
+        contactInfo={contactInfo}
+        companyInfo={companyInfo}
+      />
     </main>
   );
 }

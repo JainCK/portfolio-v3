@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,9 +41,15 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-16">
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="font-bold text-xl text-gray-900 tracking-wide"
+            className="flex items-center gap-3"
           >
-            JCK
+            <Image
+              src="/logo.png"
+              alt="Portfolio Logo"
+              width={40}
+              height={40}
+              className="rounded-full"
+            />
           </motion.div>
 
           {/* Desktop Navigation */}

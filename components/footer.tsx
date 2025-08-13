@@ -1,31 +1,56 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Github, Linkedin, Mail, ExternalLink, Heart } from "lucide-react"
+import { motion } from "framer-motion";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ExternalLink,
+  Heart,
+  Twitter,
+} from "lucide-react";
+import Image from "next/image";
+import type { SocialLinks, ContactInfo, CompanyInfo } from "@/lib/config";
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear()
+interface FooterProps {
+  socialLinks: SocialLinks;
+  contactInfo: ContactInfo;
+  companyInfo: CompanyInfo;
+}
 
-  const socialLinks = [
+export default function Footer({
+  socialLinks,
+  contactInfo,
+  companyInfo,
+}: FooterProps) {
+  const currentYear = new Date().getFullYear();
+
+  const socialLinksArray = [
     {
       name: "GitHub",
       icon: Github,
-      href: "https://github.com",
-      color: "hover:text-gray-900",
+      href: socialLinks.github,
+      color: "hover:text-gray-300",
     },
     {
       name: "LinkedIn",
       icon: Linkedin,
-      href: "https://linkedin.com",
-      color: "hover:text-blue-600",
+      href: socialLinks.linkedin,
+      color: "hover:text-blue-400",
+    },
+    {
+      name: "Twitter",
+      icon: Twitter,
+      href: socialLinks.twitter,
+      color: "hover:text-blue-400",
     },
     {
       name: "Email",
       icon: Mail,
-      href: "mailto:contact@example.com",
-      color: "hover:text-red-500",
+      href: `mailto:${contactInfo.email}`,
+      color: "hover:text-red-400",
     },
-  ]
+  ];
 
   return (
     <footer className="bg-gray-900 text-white py-12">
@@ -38,9 +63,18 @@ export default function Footer() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold mb-4">Software Developer</h3>
+            <div className="flex items-center gap-3 mb-4">
+              <Image
+                src="/logo.png"
+                alt="Portfolio Logo"
+                width={32}
+                height={32}
+                className="rounded-full"
+              />
+              <h3 className="text-xl font-bold">Jain C Kuriakose</h3>
+            </div>
             <p className="text-gray-400 leading-relaxed">
-              Building scalable solutions and transforming businesses through innovative technology and AI automation.
+              {companyInfo.description}
             </p>
           </motion.div>
 
@@ -76,7 +110,7 @@ export default function Footer() {
           >
             <h4 className="text-lg font-semibold mb-4">Connect</h4>
             <div className="flex space-x-4 mb-4">
-              {socialLinks.map((social) => (
+              {socialLinksArray.map((social) => (
                 <motion.a
                   key={social.name}
                   href={social.href}
@@ -91,7 +125,12 @@ export default function Footer() {
                 </motion.a>
               ))}
             </div>
-            <p className="text-gray-400 text-sm">Available for freelance projects and collaborations</p>
+            <p className="text-gray-400 text-sm">
+              Available for freelance projects and collaborations
+            </p>
+            <p className="text-gray-400 text-sm mt-2">
+              📍 {contactInfo.location}
+            </p>
           </motion.div>
         </div>
 
@@ -105,7 +144,7 @@ export default function Footer() {
         >
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm mb-4 md:mb-0">
-              © {currentYear} Software Developer Portfolio. All rights reserved.
+              © {currentYear} Jain C Kuriakose. All rights reserved.
             </p>
             <div className="flex items-center gap-2 text-gray-400 text-sm">
               <span>Made with</span>
@@ -116,5 +155,5 @@ export default function Footer() {
         </motion.div>
       </div>
     </footer>
-  )
+  );
 }
