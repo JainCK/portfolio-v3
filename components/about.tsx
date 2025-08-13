@@ -15,7 +15,7 @@ import {
 export default function About() {
   const [scrollY, setScrollY] = useState(0);
   const [activeTab, setActiveTab] = useState("intro");
-  const [selectedExperience, setSelectedExperience] = useState("arcnetic");
+  const [selectedExperience, setSelectedExperience] = useState<keyof typeof experiences>("arcnetic");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,7 +42,7 @@ export default function About() {
     visible: {
       y: 0,
       opacity: 1,
-      transition: { duration: 0.6, ease: "easeOut" },
+      transition: { duration: 0.6, ease: "easeOut" as const },
     },
   };
 
@@ -50,7 +50,7 @@ export default function About() {
     arcnetic: {
       title: "Co-Founder & CTO at Arcnetic",
       period: "2024 - Present",
-      type: "Current",
+      type: "Current" as const,
       description:
         "Leading the technical vision and development at Arcnetic, a cutting-edge software development company specializing in AI automation and backend development for businesses.",
       achievements: [
@@ -63,7 +63,7 @@ export default function About() {
     freelance: {
       title: "Freelance Full-Stack Developer",
       period: "2023 - 2025",
-      type: "Current",
+      type: "Current" as const,
       description:
         "Independent developer partnering with startups and established businesses to bring their digital visions to life, from concept to deployment.",
       achievements: [
@@ -76,7 +76,7 @@ export default function About() {
     tcs: {
       title: "Developer at TCS",
       period: "2022 - 2023",
-      type: "Previous",
+      type: "Previous" as const,
       description:
         "Part of a dynamic team developing and maintaining enterprise-level applications for global clients at Tata Consultancy Services.",
       achievements: [
@@ -186,7 +186,7 @@ export default function About() {
                 {Object.entries(experiences).map(([key, exp]) => (
                   <motion.button
                     key={key}
-                    onClick={() => setSelectedExperience(key)}
+                    onClick={() => setSelectedExperience(key as keyof typeof experiences)}
                     className={`w-full text-left p-4 rounded-lg border transition-all duration-300 ${
                       selectedExperience === key
                         ? "border-gray-900 bg-gray-50 shadow-sm"
